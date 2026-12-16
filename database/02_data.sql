@@ -4,8 +4,8 @@ INSERT INTO Usuario (ID, Nombre, Seguidores) VALUES
 (2, 'Drake(Fan)', 50),
 (3, 'Estudiante', 500);
 
-INSERT INTO Usuario (Nombre, Seguidores) VALUES
-('Francisco', 1000); --ID=4 (AUTOINCREMENTAL)
+INSERT INTO Usuario (ID, Nombre, Seguidores) VALUES
+(4, 'Francisco', 1000);
 
 
 -- INSERTAR ARTISTAS
@@ -29,8 +29,8 @@ INSERT INTO Cancion (Nombre, ID_Artista, Reproducciones, Duracion, Portada) VALU
 -- INSERTAR LISTAS DE REPRODUCCIÓN
 INSERT INTO Lista_Reproduccion (ID, ID_Usuario, Nombre, Publica, Aleatorio, Descripcion,Fecha_Creacion) VALUES
 (1, 1, 'Canciones 2026', TRUE, FALSE, 'Para escuchar programando','01/12/24'),
-(2, 2, 'Para mi', FALSE, TRUE, 'Privada','01/12/23')
-(3, 3, 'Solo Bad bunny', TRUE, FALSE, '');
+(2, 2, 'Para mi', FALSE, TRUE, 'Privada','01/12/23'),
+(3, 3, 'Solo Bad bunny', TRUE, FALSE, '','01/05/22');
 
 
 -- ASOCIAR CANCIONES A LAS LISTAS (Lista_Cancion)
@@ -56,6 +56,9 @@ WHERE ID=2;
 
 UPDATE ARTISTA SET CANCION_MAS_ESCUCHADA=(SELECT NOMBRE FROM CANCION WHERE NOMBRE='Tema de Garage') 
 WHERE ID=3;
+
+SELECT setval(pg_get_serial_sequence('usuario', 'id'), (SELECT MAX(id) FROM usuario));
+SELECT setval(pg_get_serial_sequence('artista', 'id'), (SELECT MAX(id) FROM artista));
 
 
 
