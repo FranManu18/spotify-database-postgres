@@ -251,7 +251,10 @@ ALTER TABLE ONLY public.feat_cancion
 --
 
 ALTER TABLE ONLY public.feat_cancion
-    ADD CONSTRAINT feat_cancion_nombre_cancion_id_artista_fkey FOREIGN KEY (nombre_cancion, id_artista) REFERENCES public.cancion(nombre, id_artista);
+    ADD CONSTRAINT feat_cancion_nombre_cancion_id_artista_fkey
+    FOREIGN KEY (nombre_cancion, id_artista)
+    REFERENCES public.cancion(nombre, id_artista)
+    ON DELETE CASCADE;
 
 
 --
@@ -287,7 +290,10 @@ ALTER TABLE ONLY public.lista_cancion
 --
 
 ALTER TABLE ONLY public.lista_cancion
-    ADD CONSTRAINT lista_cancion_nombre_cancion_id_artista_fkey FOREIGN KEY (nombre_cancion, id_artista) REFERENCES public.cancion(nombre, id_artista);
+    ADD CONSTRAINT lista_cancion_nombre_cancion_id_artista_fkey
+    FOREIGN KEY (nombre_cancion, id_artista)
+    REFERENCES public.cancion(nombre, id_artista)
+    ON DELETE CASCADE;
 
 
 -- Completed on 2026-06-09 16:31:17

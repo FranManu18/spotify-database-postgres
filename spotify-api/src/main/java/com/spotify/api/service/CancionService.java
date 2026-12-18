@@ -8,12 +8,13 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.spotify.api.exception.ResourceNotFoundException;
 import com.spotify.api.model.Artista;
 import com.spotify.api.model.Cancion;
 import com.spotify.api.model.CancionId;
+import com.spotify.api.repository.ArtistaRepository;
 import com.spotify.api.repository.CancionRepository;
 
 
@@ -21,6 +22,9 @@ import com.spotify.api.repository.CancionRepository;
 public class CancionService {
 	@Autowired
     private CancionRepository repo;
+
+	@Autowired
+	private ArtistaRepository artistaRepo;
 	
 	
 	private void chequearClaves(CancionId id) {
@@ -47,10 +51,17 @@ public class CancionService {
 		 return repo.save(cancion);
 	 }
 	    
+	 @Transactional
 	 public void eliminarPorId(Integer idArtista,String nombre) {
 		 CancionId id=new CancionId(idArtista,nombre);
 		 chequearClaves(id);
-		 repo.findById(id).orElse(null);
+
+		 Artista artista = artistaRepo.findById(idArtista).orElse(null);
+		 if (artista != null && nombre.equals(artista.getCancionMasEscuchada())) {
+			 artista.setCancionMasEscuchada(null);
+			 artistaRepo.save(artista);
+		 }
+
 		 repo.deleteById(id);
 	 }
 	    
