@@ -54,8 +54,8 @@ public class UsuarioController {
 	
 	@GetMapping("/buscar")
 	@Operation(summary = "Buscar usuario por nombre", description = "Busca perfiles de usuarios cuyo nombre coincida con el criterio de búsqueda.")
-	public Usuario buscarPorNombreParcial(@RequestParam String nombre) {
-		return service.buscarPorNombre(nombre);
+	public List<Usuario> buscarPorNombreParcial(@RequestParam String nombre) {
+    	return service.buscarPorNombre(nombre);
 	}
 	
 	@GetMapping("/{id}")
